@@ -5538,3 +5538,9 @@ body,
     max-height: none;
   }
 }
+
+/* V3.2: keep tables readable on narrow chat panels. */
+.chat-markdown-table-wrap { max-width: 100%; overflow-x: auto; }
+.chat-markdown-table { width: 100%; min-width: 420px; table-layout: auto; }
+.chat-markdown-table th, .chat-markdown-table td { vertical-align: top; word-break: normal; overflow-wrap: normal; padding: 10px 12px; }
+.chat-markdown-table th:last-child, .chat-markdown-table td:last-child { min-width: 120px; }

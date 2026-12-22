@@ -1,9 +1,4 @@
-"""V9.1: JSON + general-purpose text-based PDFs for local portfolio RAG.
-
-All text blocks are retained. Heuristic column ordering is deliberately modest:
-layout-heavy files may still need inspection. Scanned/image-only PDFs need OCR,
-which is not performed here. New PDF source files are not published automatically.
-"""
+"""Full-context text PDF extraction with layout ordering and contact redaction."""
 import hashlib
 import json
 import re
@@ -19,15 +14,6 @@ PUBLIC_PDF_DIR = ROOT.parent / "public" / "assets" / "pdf"
 LOADER_VERSION = "universal-pdf-v9.1-2"
 MAX_PDF_BYTES = 20 * 1024 * 1024
 MAX_PDF_PAGES = 80
-
-
-def data_fingerprint():
-    """Refresh FAISS when data OR the extraction approach changes."""
-    digest = hashlib.sha256(LOADER_VERSION.encode("utf-8"))
-    for path in [ROOT / "knowledge.json", *sorted(DOCUMENTS_DIR.glob("*.pdf"))]:
-        digest.update(path.name.encode("utf-8"))
-        digest.update(path.read_bytes())
-    return digest.hexdigest()
 
 
 def clean_text(text):
@@ -138,72 +124,31 @@ def pdf_sections(page):
         yield "Page text", "\n".join(b["text"] for b in ordered)
 
 
-def _split_text(text, max_chars, overlap):
-    """Soft paragraph/word boundaries while guaranteeing forward progress."""
-    if not 0 <= overlap < max_chars:
-        raise ValueError("overlap must be >= 0 and smaller than max_chars")
-    start = 0
-    while start < len(text):
-        end = min(len(text), start + max_chars)
-        if end < len(text):
-            lower = start + max_chars // 2
-            newline = text.rfind("\n", lower, end)
-            whitespace = text.rfind(" ", lower, end)
-            boundary = newline if newline >= lower else whitespace
-            if boundary > start:
-                end = boundary
-        chunk = text[start:end].strip()
-        if chunk:
-            yield chunk
-        if end >= len(text):
-            break
-        start = max(start + 1, end - overlap)
 
-
-def make_pdf_chunks(pdf_path, max_chars=620, overlap=90):
-    """Create source-labeled snippets for ANY text-based PDF, not only CVs."""
-    pdf_path = Path(pdf_path)
-    if pdf_path.stat().st_size > MAX_PDF_BYTES:
-        raise ValueError(f"PDF exceeds 20 MB: {pdf_path.name}")
-    items = []
-    empty_pages = []
-    published = PUBLIC_PDF_DIR / pdf_path.name
-    is_published = (published.is_file() and
-                    hashlib.sha256(published.read_bytes()).digest() ==
-                    hashlib.sha256(pdf_path.read_bytes()).digest())
-    with fitz.open(pdf_path) as pdf:
-        if len(pdf) > MAX_PDF_PAGES:
-            raise ValueError(f"PDF exceeds {MAX_PDF_PAGES} pages: {pdf_path.name}")
-        for page_num, page in enumerate(pdf, start=1):
-            sections = list(pdf_sections(page))
-            if not sections:
-                empty_pages.append(page_num)
-                continue
-            for section, body in sections:
-                for i, content in enumerate(_split_text(body, max_chars, overlap), start=1):
-                    # PDF links only when a file of the same name has already been
-                    # deliberately published. Do not expose new knowledge files.
-                    public_url = (f"/assets/pdf/{quote(pdf_path.name)}#page={page_num}"
-                                  if is_published else None)
-                    items.append({
-                        "id": f"pdf:{pdf_path.name}:page:{page_num}:chunk:{i}",
-                        "title": f"{pdf_path.stem} — page {page_num}",
-                        "content": content,
-                        "url": public_url,
-                        "source_type": "pdf",
-                        "source_file": pdf_path.name,
-                        "page": page_num,
-                    })
-    if not items:
-        raise ValueError(f"No selectable text found in {pdf_path.name}. Scan/image-only PDF needs OCR.")
-    if empty_pages:
-        warnings.warn(f"{pdf_path.name}: no selectable text on pages {empty_pages}; check scan/images.", stacklevel=2)
-    return items
-
-
-def load_documents():
-    source = json.loads((ROOT / "knowledge.json").read_text(encoding="utf-8"))
-    docs = [{**doc, "source_type": "json", "source_file": "knowledge.json"} for doc in source]
-    for pdf in sorted(DOCUMENTS_DIR.glob("*.pdf")):
-        docs.extend(make_pdf_chunks(pdf))
+def load_full_knowledge():
+    """Read every page once at startup; no chunks or ranking."""
+    docs = []
+    for path in sorted(DOCUMENTS_DIR.glob("*.pdf")):
+        if path.stat().st_size > MAX_PDF_BYTES:
+            raise ValueError("PDF too large: " + path.name)
+        with fitz.open(path) as pdf:
+            if len(pdf) > MAX_PDF_PAGES:
+                raise ValueError("PDF has too many pages: " + path.name)
+            pages = []
+            for i, page in enumerate(pdf, 1):
+                text = "\n".join(body for _, body in pdf_sections(page))
+                if not text.strip():
+                    raise ValueError(f"{path.name} page {i}: no selectable text; provide an OCR-processed PDF")
+                pages.append(f"[Page {i}]\n{text}")
+        docs.append({"title": path.name, "content": "\n\n".join(pages),
+                     "source_type": "pdf", "source_file": path.name, "section": "about"})
+    if not docs:
+        raise ValueError("Place a text-based CV PDF in backend/documents")
+    path = ROOT / "additional_knowledge.json"
+    if path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("additional_knowledge.json must contain an object")
+        docs.append({"title": "Additional professional knowledge", "content": clean_text(json.dumps(data, ensure_ascii=False, indent=2)),
+                     "source_type": "json", "source_file": path.name, "section": "about"})
     return docs

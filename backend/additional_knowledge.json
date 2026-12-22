@@ -1,0 +1,281 @@
+{
+  "professional_profile": {
+    "name": "Hari Kurniawan",
+    "positioning": "Software Engineer specializing in full-stack development, solution design and AI integration"
+  },
+  "career_availability": {
+    "open_to_work": true,
+    "notice_period": null,
+    "work_arrangement": null,
+    "last_verified": "2026-12-22",
+    "employment_status": "Currently employed",
+    "open_to_new_opportunities": true,
+    "actively_seeking": null,
+    "description": "Hari is currently employed and open to exploring new professional opportunities aligned with his experience and career development."
+  },
+  "project_details": [
+    {
+      "company": "Prudential Indonesia",
+      "project_name": "PRUforce Apps",
+      "project_type": "professional",
+      "role": "Full Stack Software Engineer",
+      "technologies": [
+        "React Native",
+        "NestJS",
+        "MongoDB"
+      ],
+      "responsibilities": [
+        "Develop and maintain cross-platform mobile application",
+        "Own several backend modules, REST APIs and business logic",
+        "Coordinate API contracts and data flow across integrated modules"
+      ],
+      "status": "Production (iOS and Android)"
+    },
+    {
+      "company": "Prudential Indonesia",
+      "project_name": "Internal web applications",
+      "project_type": "professional",
+      "role": "Full Stack Software Engineer",
+      "technologies": [
+        "Angular",
+        "Ionic",
+        "TypeScript"
+      ],
+      "responsibilities": [
+        "Build responsive components and enhance internal applications"
+      ],
+      "status": null,
+      "confidential": true
+    },
+    {
+      "company": "Blue Bird Group",
+      "project_name": "Vehicle and fleet tracking applications",
+      "project_type": "professional",
+      "role": "Senior Front End Engineer (Lead)",
+      "technologies": [
+        "React",
+        "Vite",
+        "TypeScript"
+      ],
+      "responsibilities": [
+        "Build internal applications for bus, truck, driver and fleet monitoring"
+      ],
+      "status": "Production"
+    },
+    {
+      "company": "Blue Bird Group",
+      "project_name": "Recruit Bluebird",
+      "project_type": "professional",
+      "role": "Senior Front End Engineer (Lead)",
+      "technologies": [
+        "React",
+        "AI chatbot integration"
+      ],
+      "responsibilities": [
+        "Implement chatbot allowing prospective drivers to ask questions on the recruitment website"
+      ],
+      "status": "Production"
+    },
+    {
+      "company": "Blue Bird Group",
+      "project_name": "IBL apps",
+      "project_type": "professional",
+      "role": "Senior Front End Engineer (Lead)",
+      "technologies": [],
+      "responsibilities": [
+        "Contributed to go-live delivery"
+      ],
+      "status": "Production"
+    },
+    {
+      "company": "Blue Bird Group",
+      "project_name": "Bigbird website",
+      "project_type": "professional",
+      "role": "Senior Front End Engineer (Lead)",
+      "technologies": [],
+      "responsibilities": [
+        "Contributed to go-live delivery"
+      ],
+      "status": "Production"
+    },
+    {
+      "company": "Blue Bird Group",
+      "project_name": "Shared frontend platform and component library",
+      "project_type": "professional",
+      "role": "Senior Front End Engineer (Lead)",
+      "technologies": [
+        "Nx",
+        "Storybook",
+        "Figma",
+        "npm registry"
+      ],
+      "responsibilities": [
+        "Implement micro-frontend architecture with independently released modules",
+        "Build reusable components adopted by other frontend teams",
+        "Lead squad of seven engineers: three frontend and four backend"
+      ],
+      "status": null
+    },
+    {
+      "company": "Bank Mandiri",
+      "project_name": "MSME business-capital loan application",
+      "project_type": "professional",
+      "role": "Frontend Engineer",
+      "technologies": [
+        "Angular",
+        "Ionic"
+      ],
+      "responsibilities": [
+        "Contributed to go-live delivery"
+      ],
+      "status": "Production"
+    },
+    {
+      "company": "DJBC",
+      "project_name": "Internal customs applications",
+      "project_type": "professional",
+      "role": "Lead Full Stack Developer",
+      "technologies": [
+        "React",
+        "Vue.js",
+        "single-spa",
+        "Go",
+        ".NET Core",
+        "SQL Server",
+        "Axios",
+        "Ant Design"
+      ],
+      "responsibilities": [
+        "Build dashboards, dynamic forms, tables and backend APIs",
+        "Coordinate API design, task allocation and code review"
+      ],
+      "status": "Production",
+      "confidential": true
+    },
+    {
+      "company": "PT. Lipi",
+      "project_name": "Internal applications (names not specified)",
+      "project_type": "professional",
+      "role": "Fullstack Developer",
+      "technologies": [
+        "React",
+        "Angular",
+        "Ant Design",
+        "ASP.NET Core",
+        "SQL Server",
+        "MySQL"
+      ],
+      "responsibilities": [
+        "Develop and maintain applications, create APIs, integrate frontend and deliver fixes"
+      ],
+      "status": null
+    },
+    {
+      "company": "UNIKOM",
+      "project_name": "Development projects (names not specified)",
+      "project_type": "professional",
+      "role": "Lead Fullstack Developer",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "CodeIgniter",
+        "Laravel",
+        "ASP.NET Core"
+      ],
+      "responsibilities": [
+        "Translate UI/UX designs into code and guide frontend and backend developers"
+      ],
+      "status": null
+    }
+  ],
+  "personal_projects": [
+    {
+      "project_name": "Hari AI Portfolio Assistant",
+      "project_type": "personal",
+      "description": "AI assistant for visitors and recruiters to explore Hari's professional background.",
+      "technologies": [
+        "React",
+        "Vite",
+        "Python",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions",
+        "GHCR",
+        "Cloudflare",
+        "Render"
+      ],
+      "historical_architecture": {
+        "approach": "RAG",
+        "technologies": [
+          "Sentence Transformers",
+          "FAISS"
+        ],
+        "features": [
+          "Semantic search",
+          "Hybrid retrieval",
+          "PDF and JSON knowledge"
+        ]
+      },
+      "local_v3_architecture": {
+        "approach": "Full-context injection",
+        "features": [
+          "PDF text extraction",
+          "Additional JSON knowledge",
+          "Conversation history",
+          "SSE streaming"
+        ],
+        "reason": "Small knowledge base consisting primarily of a CV and supplementary JSON; avoids retrieval omissions and unnecessary indexing complexity.",
+        "deployment_status": "V3 production deployment not confirmed"
+      },
+      "live_demo": "ai-harikurniawan.pages.dev"
+    }
+  ],
+  "current_learning": {
+    "primary_focus": "AI Engineering",
+    "description": "Hari is currently learning AI Engineering and expanding his software engineering expertise through practical AI application development.",
+    "suggested_learning_topics": [
+      "LLM integration",
+      "Prompt engineering",
+      "Context engineering",
+      "RAG",
+      "Embeddings and vector search",
+      "Full-context architecture",
+      "AI agents",
+      "Agentic workflows",
+      "AI workflow automation",
+      "LLM evaluation",
+      "Performance and cost optimization",
+      "Model Context Protocol (MCP)"
+    ],
+    "note": "Suggested learning topics are recommendations, not confirmed skills or active study topics."
+  },
+  "professional_interests": {
+    "open_to_multiple_engineering_roles": true,
+    "interested_roles": [
+      "Software Engineer",
+      "Senior Software Engineer",
+      "Frontend Engineer",
+      "Backend Engineer",
+      "Full Stack Engineer",
+      "AI Engineer",
+      "AI Application Engineer",
+      "Technical Lead",
+      "Lead Software Engineer"
+    ],
+    "description": "Hari is open to frontend, backend, full-stack, general software engineering and technical leadership opportunities, and is interested in growing into AI Engineering roles."
+  },
+  "additional_information": {
+    "project_detail_limitations": "Specific project names, metrics, challenges and outcomes not documented in the CV are unknown. Employer-level skills must not automatically be attributed to individual projects.",
+    "career_status_note": "Current availability and notice period require Hari's confirmation."
+  },
+  "career_goals": {
+    "description": "Continue developing as a versatile software engineer while expanding into AI Engineering and remaining open to technical leadership opportunities.",
+    "suggested_development_goals": [
+      "Build reliable AI-powered applications",
+      "Strengthen AI application architecture and evaluation skills",
+      "Combine software engineering with AI capabilities"
+    ],
+    "note": "Development goals are suggestions, not confirmed personal commitments."
+  }
+}

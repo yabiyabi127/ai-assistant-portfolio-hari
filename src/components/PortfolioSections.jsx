@@ -58,12 +58,17 @@ const aiStack = [
   ["Python", "Backend development and document processing"],
   ["FastAPI", "API layer for the AI assistant"],
   ["LLM Integration", "Connecting Groq-hosted language models"],
-  ["RAG", "Grounding answers in portfolio knowledge"],
-  ["Embeddings", "Converting document chunks into vectors"],
-  ["FAISS", "Vector similarity search"],
-  ["Hybrid Search", "Combining keyword and semantic retrieval"],
+  ["RAG", "Full Context", "Complete CV and additional JSON grounding"],
+  [
+    "Context Engineering",
+    "Building complete model context",
+    "Embeddings",
+    "Converting document chunks into vectors",
+  ],
+  ["Knowledge Cache", "Load knowledge once at startup"],
+  ["RAG (previous version)", "Embeddings, FAISS and hybrid retrieval"],
   ["PyMuPDF", "Extracting text from PDF documents"],
-  ["Sentence Transformers", "Multilingual embedding model"],
+  ["SSE", "Streaming model responses,", "Multilingual embedding model"],
   ["React", "Interactive portfolio and chat interface"],
 ];
 const coreStack = [
@@ -148,18 +153,16 @@ export default function PortfolioSections({ view, onAsk }) {
               <h3>AI Engineering Project</h3>
               <h4>AI Portfolio Assistant · Independent learning project</h4>
               <p>
-                Designed and built a retrieval-augmented portfolio assistant
-                using React, Python, FastAPI and Groq. Implemented document
-                ingestion for JSON and multiple PDFs, text chunking,
-                multilingual embeddings, FAISS vector indexing, hybrid
-                retrieval, source attribution, and an interactive chat
-                interface.
+                Designed and built a portfolio assistant using React, Python,
+                FastAPI and Groq. Initially implemented RAG with embeddings and
+                FAISS, then simplified the runtime to full CV and JSON context
+                with cached PDF extraction and streaming chat.
               </p>
               <div className="inline-tags">
                 <span>Python</span>
                 <span>FastAPI</span>
-                <span>RAG</span>
-                <span>FAISS</span>
+                <span>Full Context, FAISS and RAG</span>
+                <span>PyMuPDF</span>
                 <span>Groq</span>
               </div>
             </div>
@@ -172,7 +175,7 @@ export default function PortfolioSections({ view, onAsk }) {
       <Page
         title="AI Engineering"
         eyebrow="EXPERTISE / AI SYSTEMS"
-        intro="Hands-on work building an AI assistant that can retrieve and explain information from structured and unstructured knowledge sources."
+        intro="Hands-on work building an AI assistant that can explain information from structured and unstructured knowledge sources."
       >
         <div className="ai-project-panel">
           <div className="ai-project-heading">
@@ -184,7 +187,10 @@ export default function PortfolioSections({ view, onAsk }) {
                 PERSONAL PROJECT · 2026 — ONGOING
               </span>
               <h3>AI Portfolio Assistant</h3>
-              <p>Retrieval-Augmented Generation (RAG) application</p>
+              <p>
+                Retrieval-Augmented Generation (RAG) application · Full-context
+                AI assistant
+              </p>
             </div>
           </div>
           <div className="architecture-flow">
@@ -192,14 +198,14 @@ export default function PortfolioSections({ view, onAsk }) {
             <i className="uil uil-arrow-right" />
             <span>FastAPI</span>
             <i className="uil uil-arrow-right" />
-            <span>Hybrid Retrieval</span>
+            <span>Hybrid Retrieval + Full Context</span>
             <i className="uil uil-arrow-right" />
             <span>Groq LLM</span>
           </div>
           <p className="ai-project-description">
-            The system retrieves relevant context from JSON knowledge and
-            multiple PDF documents, then sends that context to an LLM to
-            generate grounded answers with source references.
+            The system loads the complete CV and supplemental JSON at startup
+            and supplies them to the LLM. Earlier versions used RAG; the current
+            architecture avoids retrieval omissions for a small knowledge base.
           </p>
           <div className="ai-stack-grid">
             {aiStack.map(([name, detail]) => (

@@ -33,3 +33,5 @@ Thumbs.db
 .coverage
 htmlcov/
 
+
+legacy_rag/
